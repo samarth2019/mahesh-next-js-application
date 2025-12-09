@@ -1,5 +1,5 @@
 import { currentUser } from "@clerk/nextjs/server";
-import {db} from "@/db";
+import {db} from "@/lib/db";
 
 export async function checkUser() {
     const user = await currentUser();
@@ -14,6 +14,7 @@ export async function checkUser() {
     if (!loggedInUser) {
         const newUser = await db.user.create({
             data: {
+                clerkUserId: user.id,
                 clerkId: user.id,
                 name: `${user.firstName} ${user.lastName}`,
                 imageUrl: user.imageUrl,
